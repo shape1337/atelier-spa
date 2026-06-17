@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow" />
+    <meta name="description" content="Ателье в Рязани по пошиву одежды, уходу за вещами и примеркам с профессиональным подходом." />
+    <meta name="keywords" content="ателье Рязань, пошив на заказ, ремонт одежды, запись на примерку, SPA уход" />
+    <title>Atelier SPA Рязань | Индивидуальный пошив и уход за одеждой</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="container header-row">
+          <a class="logo" href="#home">
+            <span class="logo-mark">ATELIER</span>
+            SPA
+          </a>
+          <button class="nav-toggle" aria-expanded="false" aria-label="Открыть меню">≡</button>
+          <nav aria-label="Основная навигация">
+            <a href="#home">Главная</a>
+            <a href="#services">Услуги</a>
+            <a href="#order">Записаться</a>
+            <a href="#contact">Контакты</a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section id="home" class="hero">
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <span class="eyebrow">ATELIER SPA</span>
+              <h1>Мы создаем одежду, в которой вы чувствуете себя собой</h1>
+              <p>Пошив, реставрация и SPA-уход за вещами в Рязани с вниманием к каждой складке и каждой детали.</p>
+              <div class="hero-actions">
+                <a class="button" href="#order">Записаться</a>
+                <a class="button secondary" href="#services">Наши услуги</a>
+              </div>
+            </div>
+            <div class="hero-cards">
+              <article class="hero-card">
+                <h3>Индивидуальный пошив</h3>
+                <p>Создаем уникальные вещи по вашим меркам и стилю.</p>
+              </article>
+              <article class="hero-card">
+                <h3>SPA-уход для вещей</h3>
+                <p>Профессиональная чистка, реставрация и бережная обработка.</p>
+              </article>
+              <article class="hero-card small-card">
+                <h3>Запись на примерку</h3>
+                <p>Выберите удобную дату и время для консультации и мерки.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="services" class="section section-light">
+          <div class="container">
+            <div class="section-title">
+              <span class="eyebrow">Услуги</span>
+              <h2>Все, что нужно вашему гардеробу</h2>
+            </div>
+            <div class="service-grid">
+              <article class="service-card">
+                <h3>Индивидуальный пошив</h3>
+                <p>Пошив платьев, костюмов, пальто и повседневной одежды по вашим меркам.</p>
+              </article>
+              <article class="service-card">
+                <h3>SPA-уход</h3>
+                <p>Чистка, реставрация и восстановление тканей любой сложности.</p>
+              </article>
+              <article class="service-card">
+                <h3>Ремонт и реставрация</h3>
+                <p>Перешив, подгонка, замена молний и обновление любимых вещей.</p>
+              </article>
+              <article class="service-card">
+                <h3>Консультация стилиста</h3>
+                <p>Подбор образа, сочетаний и материалов для вашего гардероба.</p>
+              </article>
+              <article class="service-card">
+                <h3>Примерка</h3>
+                <p>Персональная примерка с учетом посадки и комфорта.</p>
+              </article>
+              <article class="service-card">
+                <h3>Текстильный декор</h3>
+                <p>Пошив аксессуаров и стильных деталей для дома и гардероба.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="order" class="section">
+          <div class="container order-grid">
+            <div class="order-panel">
+              <div class="section-title">
+                <span class="eyebrow">Запись на услугу</span>
+                <h2>Оставьте заявку в ателье</h2>
+              </div>
+              <form id="order-form" class="form" autocomplete="off">
+                <label>
+                  Имя <span>*</span>
+                  <input type="text" name="name" required minlength="2" maxlength="60" />
+                </label>
+                <label>
+                  E-mail
+                  <input type="email" name="email" maxlength="80" />
+                </label>
+                <label>
+                  Телефон <span>*</span>
+                  <input type="tel" name="phone" required pattern="[0-9+\-()\s]{6,20}" />
+                </label>
+                <label>
+                  Услуга <span>*</span>
+                  <select name="service" required>
+                    <option value="">Выберите услугу</option>
+                    <option value="Индивидуальный пошив">Индивидуальный пошив</option>
+                    <option value="SPA-уход">SPA-уход</option>
+                    <option value="Ремонт одежды">Ремонт одежды</option>
+                    <option value="Примерка">Примерка</option>
+                  </select>
+                </label>
+                <label>
+                  Комментарий
+                  <textarea name="details" rows="4" maxlength="400"></textarea>
+                </label>
+                <button type="submit">Записаться</button>
+                <p id="order-status" class="status" aria-live="polite"></p>
+              </form>
+            </div>
+            <aside class="order-aside">
+              <div class="aside-card">
+                <h3>История заказов</h3>
+                <div class="order-item">
+                  <strong>Платье</strong>
+                  <span>В работе</span>
+                  <p>Примерка: 24.05.2024</p>
+                </div>
+                <div class="order-item">
+                  <strong>Пальто</strong>
+                  <span>Готово</span>
+                  <p>Ремонт: 30.05.2024</p>
+                </div>
+                <div class="order-item">
+                  <strong>Блуза</strong>
+                  <span>В работе</span>
+                  <p>SPA-уход: 28.05.2024</p>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="contact" class="section section-light">
+          <div class="container contact-grid">
+            <div class="contact-card">
+              <span class="eyebrow">Контакты</span>
+              <h2>Найдите нас в Рязани</h2>
+              <p>Адрес: г. Рязань, ул. Почтовая, 12</p>
+              <p>Телефон: <a href="tel:+74862223344">+7 (4862) 22-33-44</a></p>
+              <p>E-mail: <a href="mailto:atelier@example.com">atelier@example.com</a></p>
+            </div>
+            <form id="contact-form" class="form contact-form" autocomplete="off">
+              <label>
+                Имя <span>*</span>
+                <input type="text" name="name" required minlength="2" maxlength="60" />
+              </label>
+              <label>
+                E-mail <span>*</span>
+                <input type="email" name="email" required maxlength="80" />
+              </label>
+              <label>
+                Сообщение <span>*</span>
+                <textarea name="message" required rows="4" maxlength="500"></textarea>
+              </label>
+              <button type="submit">Отправить сообщение</button>
+              <p id="contact-status" class="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-row">
+          <p>© 2026 Atelier SPA Рязань</p>
+          <p>Ваш стиль. Наше вдохновение.</p>
+        </div>
+      </footer>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

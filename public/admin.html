@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Admin — Atelier SPA</title>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <main class="admin-shell">
+      <header class="admin-header">
+        <h1>Панель администратора</h1>
+        <div class="token-row">
+          <label>Токен администратора: <input id="token-input" type="password" placeholder="Введите x-admin-token" /></label>
+          <button id="token-save">Сохранить</button>
+        </div>
+      </header>
+
+      <section class="admin-section">
+        <h2>Заявки</h2>
+        <div id="orders-list">Загрузка...</div>
+      </section>
+
+      <section class="admin-section">
+        <h2>Контакты</h2>
+        <div id="contacts-list">Загрузка...</div>
+      </section>
+    </main>
+
+    <script>
+      let ADMIN_TOKEN = '';
+      const setTokenFromInput = () => {
+        ADMIN_TOKEN = document.getElementById('token-input').value.trim();
+        localStorage.setItem('admin_token', ADMIN_TOKEN);
+        fetchAll();
+      };
+      document.getElementById('token-save').addEventListener('click', setTokenFromInput);
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const saved = localStorage.getItem('admin_token');
+        if (saved) {
+          ADMIN_TOKEN = saved;
+          document.getElementById('token-input').value = saved;
+        }
+        fetchAll();
+      });
+
+      async function fetchAll() {
+        await fetchOrders();
+        await fetchContacts();
+      }
+
+      async function fetchOrders() {
+        const el = document.getElementById('orders-list');
+        if (!ADMIN_TOKEN) { el.innerHTML = '<p class="muted">Введите токен администратора и нажмите "Сохранить"</p>'; return; }
+        el.innerHTML = 'Загрузка...';
+        try {
+          const res = await fetch('/api/admin/orders', { headers: { 'x-admin-token': ADMIN_TOKEN } });
+          if (!res.ok) throw new Error('Ошибка: ' + res.status);
+          const data = await res.json();
+          if (!data || data.length === 0) { el.innerHTML = '<p>Нет заявок</p>'; return; }
+          el.innerHTML = data.map(o => (
+            `<div class="row">
+              <div class="meta"><strong>${escapeHtml(o.name)}</strong> — ${escapeHtml(o.service)} <div class="small">${escapeHtml(o.created_at)}</div></div>
+              <div class="actions">
+                <button data-id="${o.id}" class="btn-delete-order">Удалить</button>
+                <button data-id="${o.id}" class="btn-view-order">Просмотр</button>
+              </div>
+              <pre class="details">${escapeHtml(o.details || '')}\n${escapeHtml(o.email || '')} ${escapeHtml(o.phone || '')}</pre>
+            </div>`
+          )).join('');
+
+          document.querySelectorAll('.btn-delete-order').forEach(b => b.addEventListener('click', async (ev) => {
+            const id = ev.target.getAttribute('data-id');
+            if (!confirm('Удалить заявку #' + id + '?')) return;
+            const r = await fetch('/api/admin/orders/' + id, { method: 'DELETE', headers: { 'x-admin-token': ADMIN_TOKEN } });
+            if (!r.ok) alert('Ошибка удаления');
+            await fetchOrders();
+          }));
+
+          document.querySelectorAll('.btn-view-order').forEach(b => b.addEventListener('click', (ev) => {
+            const id = ev.target.getAttribute('data-id');
+            const block = ev.target.closest('.row');
+            block.classList.toggle('expanded');
+          }));
+        } catch (err) {
+          el.innerHTML = '<p class="error">' + escapeHtml(err.message) + '</p>';
+        }
+      }
+
+      async function fetchContacts() {
+        const el = document.getElementById('contacts-list');
+        if (!ADMIN_TOKEN) { el.innerHTML = '<p class="muted">Введите токен администратора и нажмите "Сохранить"</p>'; return; }
+        el.innerHTML = 'Загрузка...';
+        try {
+          const res = await fetch('/api/admin/contacts', { headers: { 'x-admin-token': ADMIN_TOKEN } });
+          if (!res.ok) throw new Error('Ошибка: ' + res.status);
+          const data = await res.json();
+          if (!data || data.length === 0) { el.innerHTML = '<p>Нет сообщений</p>'; return; }
+          el.innerHTML = data.map(c => (
+            `<div class="row">
+              <div class="meta"><strong>${escapeHtml(c.name)}</strong> <div class="small">${escapeHtml(c.created_at)}</div></div>
+              <div class="actions">
+                <button data-id="${c.id}" class="btn-delete-contact">Удалить</button>
+                <button data-id="${c.id}" class="btn-view-contact">Просмотр</button>
+              </div>
+              <pre class="details">${escapeHtml(c.message)}\n${escapeHtml(c.email)}</pre>
+            </div>`
+          )).join('');
+
+          document.querySelectorAll('.btn-delete-contact').forEach(b => b.addEventListener('click', async (ev) => {
+            const id = ev.target.getAttribute('data-id');
+            if (!confirm('Удалить сообщение #' + id + '?')) return;
+            const r = await fetch('/api/admin/contacts/' + id, { method: 'DELETE', headers: { 'x-admin-token': ADMIN_TOKEN } });
+            if (!r.ok) alert('Ошибка удаления');
+            await fetchContacts();
+          }));
+
+          document.querySelectorAll('.btn-view-contact').forEach(b => b.addEventListener('click', (ev) => {
+            const block = ev.target.closest('.row');
+            block.classList.toggle('expanded');
+          }));
+        } catch (err) {
+          el.innerHTML = '<p class="error">' + escapeHtml(err.message) + '</p>';
+        }
+      }
+
+      function escapeHtml(s) {
+        if (!s) return '';
+        return String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'})[ch]);
+      }
+    </script>
+  </body>
+</html>

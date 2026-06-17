@@ -1,0 +1,18 @@
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #fff8f0; color: #2b2b2b; margin:0; }
+.admin-shell { max-width:1100px; margin:24px auto; padding:20px; }
+.admin-header { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.admin-header h1 { margin:0; font-size:1.4rem; }
+.token-row { display:flex; gap:12px; align-items:center; }
+.token-row input { padding:8px 10px; border-radius:8px; border:1px solid #e5d5c6; }
+.token-row button { padding:8px 12px; background:#d14f00; color:#fff; border:none; border-radius:8px; cursor:pointer }
+.admin-section { margin-top:28px; }
+.row { border:1px solid rgba(209,79,0,0.08); background:#fff; padding:14px; border-radius:12px; margin-bottom:12px; display:flex; gap:12px; align-items:flex-start; }
+.row .meta { flex:1 }
+.row .meta .small { color:#7a5c46; font-size:0.85rem; margin-top:6px }
+.row .actions { display:flex; gap:8px }
+.btn-delete-order, .btn-delete-contact { background:#c62828; color:#fff; border:none; padding:8px 10px; border-radius:8px; cursor:pointer }
+.btn-view-order, .btn-view-contact { background:#3f2d21; color:#fff; border:none; padding:8px 10px; border-radius:8px; cursor:pointer }
+.details { margin:8px 0 0; white-space:pre-wrap; display:none; background:#fff8f3; padding:10px; border-radius:8px }
+.row.expanded .details { display:block }
+.muted { color:#7a6b61 }
+.error { color:#c62828 }

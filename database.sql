@@ -1,0 +1,22 @@
+CREATE DATABASE IF NOT EXISTS `cn444491_khrapovatelye` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `cn444491_khrapovatelye`;
+
+CREATE TABLE IF NOT EXISTS `orders` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(255) NOT NULL,
+  `email` VARCHAR(255),
+  `phone` VARCHAR(50) NOT NULL,
+  `service` VARCHAR(255) NOT NULL,
+  `details` TEXT,
+  `created_at` DATETIME NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `contacts` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(255) NOT NULL,
+  `email` VARCHAR(255) NOT NULL,
+  `message` TEXT NOT NULL,
+  `created_at` DATETIME NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
